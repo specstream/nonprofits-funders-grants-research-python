@@ -67,7 +67,7 @@ python recipes/open_grants.py --rows --since 2026-11-01 --max-cents 500 --csv gr
 
 * **Grant writers and development teams:** `foundations_by_cause.py` for the funders of your cause in your state, with assets, what each paid last year and its typical grant, then `open_grants.py` for federal deadlines.
 * **Vendors that sell to nonprofits** (fundraising software, audit, insurance, payroll): `nonprofits_by_state.py` by state and category, with revenue, assets and ruling year.
-* **Research offices and lab suppliers:** `research_awards.py` by topic, with the organization, the institute and the amount in the window.
+* **Research offices and lab suppliers:** `research_awards.py` by topic, with the organization, the institute and the amount in the window. Research award lists have no date column, so they come whole as CSV or Excel from their page, and `--rows` is for the dated lists: nonprofits, foundations and grants.
 
 ## A weekly feed
 
@@ -87,7 +87,7 @@ from specstream_lists import describe, sample, find_lists, rows, write_csv
 describe("/data/funders")                                # rows, columns, period, last update
 sample("/data/grants")                                   # the 10 newest rows, free
 find_lists("california", family="nonprofits")            # sub-lists by state, city and category
-rows("/data/research-funding", max_cents=0)              # prices the rows waiting, charges nothing
+rows("/data/nonprofits/texas", max_cents=0)             # prices the rows waiting, charges nothing
 rows("/data/grants", max_cents=300, new_only=True)       # only the rows your key has not had
 ```
 
